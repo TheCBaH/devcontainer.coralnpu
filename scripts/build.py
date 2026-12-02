@@ -115,11 +115,11 @@ def attributes(label):
 
 
 def elaboration(library, module):
-    command = attributes(CORE + library + "_emit_verilog")["cmd"]
+    flags = attributes(CORE + library + "_emit_verilog").get("gen_flags", [])
     return {
         "library": library,
         "module": module,
-        "generator_flags": command.split("--target-dir=$(RULEDIR)", 1)[1].split(),
+        "generator_flags": [token for flag in flags for token in flag.split()],
         "verilator_options": attributes(CORE + library).get("vopts", []),
     }
 

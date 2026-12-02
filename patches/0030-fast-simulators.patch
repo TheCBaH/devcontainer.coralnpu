@@ -1,12 +1,11 @@
 diff --git a/rules/chisel.bzl b/rules/chisel.bzl
-index 5a653de2..e91d2a7a 100644
+index aa7c20ba..ff91a8ff 100644
 --- a/rules/chisel.bzl
 +++ b/rules/chisel.bzl
-@@ -215,3 +215,16 @@ def chisel_cc_library(
-         vopts = vopts + ["--pins-bv", "2"],
+@@ -320,6 +320,19 @@ def chisel_cc_library(
          systemc = False,
      )
-+
+ 
 +    # SystemC output for the fastest simulation: no trace code, and no assertions, including the
 +    # firtool $error/$fatal checks that --no-assert leaves in place.
 +    verilator_cc_library(
@@ -19,11 +18,15 @@ index 5a653de2..e91d2a7a 100644
 +        systemc = True,
 +        trace = False,
 +    )
++
+ def chisel_determinism_test(
+         name,
+         gen_binary,
 diff --git a/tests/verilator_sim/BUILD b/tests/verilator_sim/BUILD
-index 15566d45..0ab3a8d6 100644
+index 972b996f..08ed6786 100644
 --- a/tests/verilator_sim/BUILD
 +++ b/tests/verilator_sim/BUILD
-@@ -323,3 +323,33 @@ cc_test(
+@@ -312,3 +312,33 @@ cc_test(
          "@verilator//:libverilator",
      ],
  )

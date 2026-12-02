@@ -1,0 +1,13 @@
+diff --git a/third_party/coralnpu_mpact/0010-Add-memory-transaction-DPI-accessors.patch b/third_party/coralnpu_mpact/0010-Add-memory-transaction-DPI-accessors.patch
+index 22c03a64..ac7f25dc 100644
+--- a/third_party/coralnpu_mpact/0010-Add-memory-transaction-DPI-accessors.patch
++++ b/third_party/coralnpu_mpact/0010-Add-memory-transaction-DPI-accessors.patch
+@@ -286,7 +286,7 @@ diff -uNr a/sim/cosim/coralnpu_cosim_dpi_wrapper.cc b/sim/cosim/coralnpu_cosim_d
+    if (!step_res.ok()) {
+      LOG(ERROR) << "[DPI] mpact_step: Failed to step the simulator.";
+      return 2;
+-@@ -230,18 +399,13 @@
++@@ -230,17 +399,12 @@
+  }
+  
+  bool mpact_is_halted() {

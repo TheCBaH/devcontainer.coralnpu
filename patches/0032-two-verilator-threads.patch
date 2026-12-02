@@ -1,5 +1,5 @@
 diff --git a/rules/host_cpus.bzl b/rules/host_cpus.bzl
-index 1924414b..57806864 100644
+index bd5becea..96221fd3 100644
 --- a/rules/host_cpus.bzl
 +++ b/rules/host_cpus.bzl
 @@ -32,10 +32,9 @@ def _host_cpus_impl(repository_ctx):
@@ -14,5 +14,5 @@ index 1924414b..57806864 100644
 +    # the build host: two threads run on any machine with two CPUs.
 +    verilator_threads = 2
  
-     # Check for explicit user override in environment
-     env_jobs = repository_ctx.os.environ.get(
+     # Per-action thread budget for multi-threaded build actions (Verilator,
+     # FuseSoC Make, ForeignCc). Matches the action's Bazel `resource_set` CPU
